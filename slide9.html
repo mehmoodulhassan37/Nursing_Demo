@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 9: Evaluation</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; --success-green: #27ae60; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1000px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2.2rem; margin: 0 0 30px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. Evaluation List */
+        .checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+            justify-content: center;
+        }
+
+        /* 4. Outcome Items */
+        .outcome-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid #ccc;
+            opacity: 0; transform: translateX(30px); transition: all 0.5s ease;
+        }
+
+        /* Active State (Success) */
+        .outcome-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+            border-left-color: var(--success-green);
+            background: #e8f5e9; /* Light green tint */
+        }
+
+        .check-icon {
+            font-size: 1.5rem;
+            color: #ccc;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .visible .check-icon {
+            color: var(--success-green);
+            transform: scale(1.2);
+        }
+
+        .outcome-text {
+            font-size: 1.2rem;
+            color: var(--dark-slate);
+            font-weight: 500;
+        }
+
+        /* 5. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>Evaluation of Interventions</h2>
+        
+        <div class="checklist-container">
+
+            <!-- Item 1 -->
+            <div id="item1" class="outcome-item">
+                <div class="check-icon">✅</div>
+                <div class="outcome-text">Reduction in frequency of urinary incontinence episodes.</div>
+            </div>
+
+            <!-- Item 2 -->
+            <div id="item2" class="outcome-item">
+                <div class="check-icon">✅</div>
+                <div class="outcome-text">Improved bladder control as reported by the patient.</div>
+            </div>
+
+            <!-- Item 3 -->
+            <div id="item3" class="outcome-item">
+                <div class="check-icon">✅</div>
+                <div class="outcome-text">Skin remains intact with no signs of irritation or breakdown.</div>
+            </div>
+
+            <!-- Item 4 -->
+            <div id="item4" class="outcome-item">
+                <div class="check-icon">✅</div>
+                <div class="outcome-text">Patient demonstrates correct bladder management strategies.</div>
+            </div>
+
+            <!-- Item 5 -->
+            <div id="item5" class="outcome-item">
+                <div class="check-icon">✅</div>
+                <div class="outcome-text">Patient verbalizes reduced anxiety and increased confidence.</div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Back to Teaching Plan -->
+            <a href="slide8.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Check Outcome ➔</button>
+                <a href="slide10.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Conclusion ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            if(step <= 5) {
+                document.getElementById('item' + step).classList.add('visible');
+            }
+            if (step === 5) {
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>

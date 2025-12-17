@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 2: Definitions</title>
+    <style>
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        .slide-container { 
+            width: 90%; max-width: 1000px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            /* FIXED: Padding bottom protects buttons from overlap */
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2rem; margin: 0 0 20px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        .content-area { display: flex; flex-direction: column; gap: 15px; height: 100%; }
+        
+        .definition-box { background: #e8f5e9; border-left: 5px solid var(--aku-green); padding: 15px; border-radius: 5px; font-size: 1.3rem; color: var(--dark-slate); opacity: 0; transform: translateX(-20px); transition: all 0.6s ease; }
+        .examples-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 5px; }
+        .example-card { background: var(--dark-slate); color: white; padding: 12px; border-radius: 10px; text-align: center; font-size: 1.1rem; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.1); opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+        
+        .nursing-focus-container { margin-top: auto; background: #fff8e1; border: 2px dashed var(--aku-gold); padding: 15px; border-radius: 10px; opacity: 0; transform: scale(0.95); transition: all 0.6s; }
+        .nursing-focus-header { color: var(--aku-green); font-weight: 800; font-size: 1.2rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .check-list { display: flex; justify-content: space-around; font-size: 1.2rem; color: var(--dark-slate); font-weight: 500; }
+        
+        .visible { opacity: 1 !important; transform: translate(0) scale(1) !important; }
+        
+        /* Controls: Back on Left, Next on Right */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; } 
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h2>What are Functional GU Disorders?</h2>
+        <div class="content-area">
+            <div id="step1" class="definition-box">Conditions where urinary function is <strong>impaired</strong> without a primary <strong>structural abnormality</strong> of the kidneys or urinary tract.</div>
+            <div class="examples-grid">
+                <div id="step2-a" class="example-card">Urinary Incontinence</div>
+                <div id="step2-b" class="example-card">Urinary Retention</div>
+                <div id="step2-c" class="example-card">Neurogenic Bladder</div>
+            </div>
+            <div id="step3" class="nursing-focus-container">
+                <div class="nursing-focus-header"><span>🩺 KEY NURSING FOCUS</span></div>
+                <div class="check-list">
+                    <div>✔ Impact on Daily Life</div>
+                    <div>✔ Dignity & Comfort</div>
+                    <div>✔ Pt. Education</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- THIS LINK CONNECTS BACK TO SLIDE 1 -->
+            <a href="index.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Next Point ➔</button>
+                <!-- This will connect to Slide 3 later -->
+                <a href="slide3.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Slide 3 ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            if(step === 1) document.getElementById('step1').classList.add('visible');
+            else if (step === 2) {
+                document.getElementById('step2-a').classList.add('visible');
+                setTimeout(() => document.getElementById('step2-b').classList.add('visible'), 200);
+                setTimeout(() => document.getElementById('step2-c').classList.add('visible'), 400);
+            } else if (step === 3) {
+                document.getElementById('step3').classList.add('visible');
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>

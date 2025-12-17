@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4: Nursing Assessment</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1100px; /* Slightly wider for 3 columns */
+            aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2.2rem; margin: 0 0 30px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. The Grid */
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            height: 100%;
+        }
+
+        /* 4. Assessment Cards */
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            opacity: 0; transform: translateY(30px); transition: all 0.5s ease;
+        }
+
+        /* Card Headers */
+        .card h3 { margin: 0 0 15px 0; font-size: 1.4rem; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        
+        .sub-header { color: #2980b9; border-color: #2980b9 !important; } /* Blue for Subjective */
+        .obj-header { color: var(--aku-green); border-color: var(--aku-green) !important; } /* Green for Objective */
+        .psy-header { color: #d35400; border-color: #d35400 !important; } /* Orange for Psychosocial */
+
+        /* List Items */
+        ul { margin: 0; padding-left: 20px; }
+        li { font-size: 1.15rem; color: var(--dark-slate); margin-bottom: 10px; line-height: 1.4; }
+
+        /* 5. Utility */
+        .visible { opacity: 1 !important; transform: translate(0) !important; }
+
+        /* 6. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>Nursing Assessment</h2>
+        
+        <div class="assessment-grid">
+
+            <!-- Card 1: Subjective -->
+            <div id="card1" class="card">
+                <h3 class="sub-header">🗣️ Subjective Data</h3>
+                <ul>
+                    <li>Urinary urgency & frequency</li>
+                    <li>Involuntary leakage</li>
+                    <li>Embarrassment</li>
+                    <li>Social avoidance</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Objective -->
+            <div id="card2" class="card">
+                <h3 class="obj-header">📋 Objective Data</h3>
+                <ul>
+                    <li>Voiding pattern<br><span style="font-size:0.9rem; color:#7f8c8d">(Frequency, Timing)</span></li>
+                    <li>Skin condition<br><span style="font-size:0.9rem; color:#7f8c8d">(Perineal Area)</span></li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Psychosocial -->
+            <div id="card3" class="card">
+                <h3 class="psy-header">❤️ Psychosocial</h3>
+                <ul>
+                    <li>Impact on <strong>Quality of Life</strong></li>
+                    <li>Anxiety related to loss of control</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Back to Case Scenario -->
+            <a href="slide3.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Next Point ➔</button>
+                <a href="slide5.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Slide 5 ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            if(step === 1) document.getElementById('card1').classList.add('visible');
+            else if (step === 2) document.getElementById('card2').classList.add('visible');
+            else if (step === 3) {
+                document.getElementById('card3').classList.add('visible');
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>

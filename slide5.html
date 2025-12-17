@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 5: Nursing Diagnoses</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; --risk-red: #e74c3c; --psych-blue: #3498db; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1000px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2.2rem; margin: 0 0 30px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. Diagnosis Stack */
+        .diagnosis-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+            justify-content: center;
+        }
+
+        /* 4. Diagnosis Cards */
+        .diag-card {
+            background: #fff;
+            border-left: 8px solid #ccc;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            opacity: 0; transform: translateX(-30px); transition: all 0.6s ease;
+            position: relative;
+        }
+
+        /* Specific Colors for Priorities */
+        .priority-1 { border-color: var(--aku-green); background: #e8f5e9; }
+        .priority-2 { border-color: var(--risk-red); background: #fdedec; }
+        .priority-3 { border-color: var(--psych-blue); background: #ebf5fb; }
+
+        /* Typography inside cards */
+        .diag-title { font-size: 1.4rem; font-weight: 700; color: var(--dark-slate); margin-bottom: 5px; display: block; }
+        .diag-detail { font-size: 1.1rem; color: #555; font-style: italic; line-height: 1.4; }
+        .highlight { font-weight: 600; color: var(--dark-slate); font-style: normal; }
+
+        /* 5. Utility */
+        .visible { opacity: 1 !important; transform: translate(0) !important; }
+
+        /* 6. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>Priority Nursing Diagnoses</h2>
+        
+        <div class="diagnosis-stack">
+
+            <!-- Diagnosis 1: Functional -->
+            <div id="diag1" class="diag-card priority-1">
+                <span class="diag-title">1. Impaired Urinary Elimination</span>
+                <span class="diag-detail">
+                    <span class="highlight">Related to:</span> Bladder dysfunction<br>
+                    <span class="highlight">As evidenced by:</span> Urinary urgency & involuntary leakage
+                </span>
+            </div>
+
+            <!-- Diagnosis 2: Safety/Risk -->
+            <div id="diag2" class="diag-card priority-2">
+                <span class="diag-title">2. Risk for Impaired Skin Integrity</span>
+                <span class="diag-detail">
+                    <span class="highlight">Related to:</span> Frequent urine exposure (moisture)
+                </span>
+            </div>
+
+            <!-- Diagnosis 3: Psychosocial -->
+            <div id="diag3" class="diag-card priority-3">
+                <span class="diag-title">3. Anxiety</span>
+                <span class="diag-detail">
+                    <span class="highlight">Related to:</span> Loss of bladder control & fear of social embarrassment
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Back to Assessment -->
+            <a href="slide4.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Next Diagnosis ➔</button>
+                <a href="slide6.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Slide 6 ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            if(step === 1) document.getElementById('diag1').classList.add('visible');
+            else if (step === 2) document.getElementById('diag2').classList.add('visible');
+            else if (step === 3) {
+                document.getElementById('diag3').classList.add('visible');
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>

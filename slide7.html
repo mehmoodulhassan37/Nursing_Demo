@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 7: Interventions</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; --light-bg: #f8f9fa; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1100px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 20px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2rem; margin: 0 0 20px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. Intervention Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            height: 100%;
+            overflow-y: auto; /* Safety scroll if screen is small */
+        }
+
+        /* 4. Intervention Cards */
+        .int-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-left: 5px solid var(--aku-green);
+            border-radius: 8px;
+            padding: 12px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            opacity: 0; transform: translateY(20px); transition: all 0.5s ease;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        /* Cultural Card spans full width */
+        .full-width { grid-column: span 2; border-left-color: var(--aku-gold); background: #fffde7; }
+
+        /* Typography */
+        .card-title { font-size: 1.15rem; font-weight: 700; color: var(--dark-slate); margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .card-text { font-size: 1rem; color: #555; line-height: 1.3; margin-bottom: 5px; }
+        .citation { font-size: 0.85rem; color: #95a5a6; font-style: italic; text-align: right; margin-top: auto; }
+
+        /* 5. Utility */
+        .visible { opacity: 1 !important; transform: translate(0) !important; }
+
+        /* 6. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>Nursing Interventions</h2>
+        
+        <div class="grid-container">
+
+            <!-- 1. Bladder Training -->
+            <div id="card1" class="int-card">
+                <div class="card-title">⏰ Bladder Training</div>
+                <div class="card-text">Encourage timed voiding to improve bladder control. Reduces incontinence episodes.</div>
+                <div class="citation">(Bardsley, 2016; Hinkle & Cheever, 2022)</div>
+            </div>
+
+            <!-- 2. Kegels -->
+            <div id="card2" class="int-card">
+                <div class="card-title">💪 Pelvic Floor Exercises</div>
+                <div class="card-text">Teach Kegel exercises to strengthen muscles. Effective, non-invasive, low-cost.</div>
+                <div class="citation">(Abrams et al., 2018)</div>
+            </div>
+
+            <!-- 3. Skin Care -->
+            <div id="card3" class="int-card">
+                <div class="card-title">🧴 Skin Care & Hygiene</div>
+                <div class="card-text">Maintain perineal hygiene to prevent breakdown. Use barrier creams if needed.</div>
+                <div class="citation">(Hinkle & Cheever, 2022)</div>
+            </div>
+
+            <!-- 4. Psychosocial -->
+            <div id="card4" class="int-card">
+                <div class="card-title">🤝 Psychosocial Support</div>
+                <div class="card-text">Provide emotional reassurance. Encourage open discussion to reduce embarrassment.</div>
+                <div class="citation">(Potter et al., 2021)</div>
+            </div>
+
+            <!-- 5. Cultural (Spans Bottom) -->
+            <div id="card5" class="int-card full-width">
+                <div class="card-title">🌍 Culturally Appropriate Education</div>
+                <div class="card-text">Provide privacy. Use simple language. Respect modesty and sensitivity regarding urinary issues.</div>
+                <div class="citation">(WHO, 2019)</div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Back to Goals -->
+            <a href="slide6.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Next Intervention ➔</button>
+                <a href="slide8.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Slide 8 ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            // Reveals cards 1 by 1
+            if(step <= 5) {
+                document.getElementById('card' + step).classList.add('visible');
+            }
+            
+            // On last step, switch buttons
+            if (step === 5) {
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>

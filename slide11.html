@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 11: References</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1000px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-top: 10px solid var(--aku-green); 
+        }
+
+        h2 { color: var(--aku-green); font-size: 2.2rem; margin: 0 0 30px 0; border-bottom: 2px solid var(--aku-gold); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. Reference List */
+        .reference-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto; /* Scrollable if list gets too long */
+            padding-right: 10px;
+        }
+
+        /* 4. Citation Style (APA Hanging Indent) */
+        .citation {
+            font-size: 1.1rem;
+            color: var(--dark-slate);
+            padding-left: 30px;
+            text-indent: -30px; /* Hanging indent */
+            line-height: 1.5;
+            background: #fdfdfd;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            opacity: 0; animation: fadeIn 0.8s forwards;
+        }
+
+        /* Stagger animation slightly */
+        .citation:nth-child(1) { animation-delay: 0.1s; }
+        .citation:nth-child(2) { animation-delay: 0.2s; }
+        .citation:nth-child(3) { animation-delay: 0.3s; }
+        .citation:nth-child(4) { animation-delay: 0.4s; }
+        .citation:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 5. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-restart { background: var(--dark-slate); color: white; } /* Dark color for end */
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>References</h2>
+        
+        <div class="reference-list">
+
+            <div class="citation">
+                Abrams, P., Cardozo, L., Wagg, A., & Wein, A. (2018). <em>Incontinence</em> (6th ed.). International Continence Society.
+            </div>
+
+            <div class="citation">
+                Bardsley, A. (2016). An overview of urinary incontinence. <em>British Journal of Nursing, 25</em>(18), S14–S21. https://doi.org/10.12968/bjon.2016.25.18.S14
+            </div>
+
+            <div class="citation">
+                Hinkle, J. L., & Cheever, K. H. (2022). <em>Brunner & Suddarth’s textbook of medical-surgical nursing</em> (15th ed.). Wolters Kluwer.
+            </div>
+
+            <div class="citation">
+                Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. M. (2021). <em>Fundamentals of nursing</em> (10th ed.). Elsevier.
+            </div>
+
+            <div class="citation">
+                World Health Organization. (2019). <em>WHO guidelines on integrated care for older people (ICOPE)</em>. WHO.
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Back to Summary -->
+            <a href="slide10.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <!-- Restart Presentation -->
+            <a href="index.html" class="control-btn btn-restart">🔄 Restart Presentation</a>
+        </div>
+    </div>
+
+</body>
+</html>

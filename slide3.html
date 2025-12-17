@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 3: Case Scenario</title>
+    <style>
+        /* 1. Base Styles */
+        :root { --aku-green: #00703c; --aku-gold: #c5ad60; --dark-slate: #2c3e50; --white: #ffffff; --light-blue: #e3f2fd; }
+        
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* 2. Layout */
+        .slide-container { 
+            width: 90%; max-width: 1000px; aspect-ratio: 16/9; 
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; display: flex; flex-direction: column; 
+            padding: 30px 40px 100px 40px; box-sizing: border-box; 
+            border-left: 15px solid var(--aku-gold); /* Gold border for Case Study */
+        }
+
+        h2 { color: var(--aku-green); font-size: 2.2rem; margin: 0 0 20px 0; border-bottom: 2px solid var(--dark-slate); padding-bottom: 5px; display: inline-block; }
+
+        /* 3. Case File Styling */
+        .case-file {
+            background: #fdfefe;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        /* Paper Clip Decor */
+        .paper-clip {
+            position: absolute; top: -15px; right: 30px; width: 40px; height: 80px;
+            border-radius: 20px; border: 5px solid #95a5a6; border-bottom: none; z-index: 1;
+        }
+
+        /* 4. Content Sections */
+        .section {
+            background: var(--light-blue);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--dark-slate);
+            font-size: 1.4rem;
+            color: var(--dark-slate);
+            opacity: 0; transform: translateX(-20px); transition: all 0.5s ease;
+        }
+
+        .section strong { color: var(--aku-green); display: block; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
+
+        /* Highlight specific keywords */
+        .highlight { font-weight: 700; color: #d35400; }
+
+        /* 5. Utility */
+        .visible { opacity: 1 !important; transform: translate(0) !important; }
+
+        /* 6. Controls */
+        .controls { 
+            position: absolute; bottom: 30px; left: 40px; right: 40px; 
+            display: flex; justify-content: space-between; align-items: center; z-index: 100; 
+        }
+        
+        .control-btn { padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display:inline-block; font-size: 1rem; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .control-btn:hover { transform: translateY(-2px); }
+
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-reveal { background: var(--aku-gold); color: var(--dark-slate); }
+        .btn-nav { background: var(--aku-green); color: white; display: none; } 
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <h2>Case Scenario</h2>
+        
+        <div class="case-file">
+            <div class="paper-clip"></div>
+
+            <!-- Step 1: Patient Profile -->
+            <div id="step1" class="section">
+                <strong>Patient Profile</strong>
+                👩‍🦰 55-year-old Female <br>
+                Presenting to Outpatient Clinic
+            </div>
+
+            <!-- Step 2: Symptoms -->
+            <div id="step2" class="section" style="background: #fff3e0; border-color: var(--aku-gold);">
+                <strong>Presenting Complaints</strong>
+                • Urinary urgency and frequency<br>
+                • Involuntary leakage (especially with <span class="highlight">coughing/laughing</span>)
+            </div>
+
+            <!-- Step 3: Social & History -->
+            <div id="step3" class="section">
+                <strong>Patient Report & History</strong>
+                • Avoiding social activities (Embarrassment)<br>
+                • <span style="color:var(--aku-green)">✔ No history</span> of UTI or renal disease
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <a href="slide2.html" class="control-btn btn-back">⬅ Back</a>
+            
+            <div>
+                <button id="revealBtn" class="control-btn btn-reveal" onclick="nextStep()">Show Details ➔</button>
+                <a href="slide4.html" id="nextSlideBtn" class="control-btn btn-nav">Proceed to Slide 4 ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        function nextStep() {
+            step++;
+            if(step === 1) document.getElementById('step1').classList.add('visible');
+            else if (step === 2) document.getElementById('step2').classList.add('visible');
+            else if (step === 3) {
+                document.getElementById('step3').classList.add('visible');
+                document.getElementById('revealBtn').style.display = 'none'; 
+                document.getElementById('nextSlideBtn').style.display = 'inline-block'; 
+            }
+        }
+    </script>
+</body>
+</html>
